@@ -1,0 +1,35 @@
+<div class="my-blogs-container">
+  <div class="header">
+    <h1>My Blog Posts</h1>
+    <a routerLink="/blogs/create" class="btn-create">Create New Post</a>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">Loading your blogs...</div>
+  
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <div *ngIf="!isLoading && !errorMessage && blogs.length === 0" class="no-blogs">
+    <p>You haven't created any blogs yet.</p>
+    <a routerLink="/blogs/create" class="btn-create">Create Your First Blog</a>
+  </div>
+
+  <div class="blog-list">
+    <div *ngFor="let blog of blogs" class="blog-item">
+      <div class="blog-info">
+        <h3><a [routerLink]="['/blogs', blog.id]">{{ blog.title }}</a></h3>
+        <p class="meta">
+          <span class="status" [class.published]="blog.published" [class.draft]="!blog.published">
+            {{ blog.published ? 'Published' : 'Draft' }}
+          </span>
+          <span class="date">{{ blog.createdAt | date:'medium' }}</span>
+        </p>
+        <p class="content-preview">{{ blog.content | slice:0:150 }}...</p>
+      </div>
+      <div class="blog-actions">
+        <a [routerLink]="['/blogs', blog.id]" class="btn-view">View</a>
+        <a [routerLink]="['/blogs', blog.id, 'edit']" class="btn-edit">Edit</a>
+        <button (click)="deleteBlog(blog.id)" class="btn-delete">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

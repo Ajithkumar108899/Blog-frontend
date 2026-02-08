@@ -1,0 +1,19 @@
+<div class="blog-list-container">
+  <div class="header">
+    <h1>All Blog Posts</h1>
+
+    <a routerLink="/blogs/create" class="btn-create">Create New Post</a>
+  </div>
+
+  <app-loading-spinner *ngIf="isLoading" message="Loading blogs..."></app-loading-spinner>
+  
+  <app-error-message *ngIf="errorMessage" [message]="errorMessage"></app-error-message>
+
+  <div *ngIf="!isLoading && !errorMessage && blogs.length === 0" class="no-blogs">
+    No blogs found. Be the first to create one!
+  </div>
+
+  <div class="blog-grid" *ngIf="!isLoading && !errorMessage">
+    <app-blog-card *ngFor="let blog of blogs" [blog]="blog"></app-blog-card>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<header class="header">
+  <div class="header-container">
+    <div class="logo">
+      <a routerLink="/blogs">My Blog</a>
+    </div>
+
+    <nav class="nav">
+      <a routerLink="/blogs" routerLinkActive="active">Blogs</a>
+      
+      <ng-container *ngIf="isAuthenticated; else notAuthenticated">
+        <a routerLink="/blogs/create">Create Blog</a>
+        <a routerLink="/dashboard">Dashboard</a>
+        
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown" (click)="toggleProfileMenu()">
+          <div class="profile-trigger">
+            <div class="profile-avatar">
+              {{ getInitials() }}
+            </div>
+            <span class="profile-name">{{ currentUser?.name }}</span>
+            <span class="dropdown-arrow">▼</span>
+          </div>
+          
+          <div class="dropdown-menu" [class.show]="showProfileMenu">
+            <div class="profile-info">
+              <div class="profile-avatar-large">
+                {{ getInitials() }}
+              </div>
+              <div class="profile-details">
+                <div class="profile-name-large">{{ currentUser?.name }}</div>
+                <div class="profile-email">{{ currentUser?.email }}</div>
+                <div class="profile-role">
+                  <span class="role-badge" [class.admin]="currentUser?.role === 'admin'">
+                    {{ currentUser?.role === 'admin' ? 'Admin' : 'User' }}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="dropdown-divider"></div>
+            
+            <!-- Account Section -->
+            <div class="account-section">
+              <div class="account-header">
+                <span>👤</span> Account
+              </div>
+              <div class="account-details">
+                <div class="account-item">
+                  <span class="account-label">Name:</span>
+                  <span class="account-value">{{ currentUser?.name || 'N/A' }}</span>
+                </div>
+                <div class="account-item">
+                  <span class="account-label">Email:</span>
+                  <span class="account-value">{{ currentUser?.email || 'N/A' }}</span>
+                </div>
+                <div class="account-item">
+                  <span class="account-label">Role:</span>
+                  <span class="account-value">
+                    <span class="role-badge-inline" [class.admin]="currentUser?.role === 'admin'">
+                      {{ currentUser?.role === 'admin' ? 'Admin' : 'User' }}
+                    </span>
+                  </span>
+                </div>
+                <div class="account-item">
+                  <span class="account-label">User ID:</span>
+                  <span class="account-value account-id">{{ currentUser?.id || 'N/A' }}</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item logout-item" (click)="logout()">
+              <span>🚪</span> Logout
+            </button>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #notAuthenticated>
+        <a routerLink="/auth/login">Login</a>
+        <a routerLink="/auth/register">Register</a>
+      </ng-template>
+    </nav>
+  </div>
+</header>

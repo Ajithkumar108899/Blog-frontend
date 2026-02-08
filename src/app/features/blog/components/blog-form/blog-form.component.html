@@ -1,0 +1,52 @@
+<div class="blog-form-container">
+  <h2>{{ isEditMode ? 'Edit Blog' : 'Create New Blog' }}</h2>
+
+  <form [formGroup]="blogForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input 
+        type="text" 
+        id="title" 
+        formControlName="title"
+        [class.error]="blogForm.get('title')?.invalid && blogForm.get('title')?.touched"
+      />
+      <div *ngIf="blogForm.get('title')?.invalid && blogForm.get('title')?.touched" class="error-message">
+        <span *ngIf="blogForm.get('title')?.errors?.['required']">Title is required</span>
+        <span *ngIf="blogForm.get('title')?.errors?.['minlength']">Title must be at least 3 characters</span>
+        <span *ngIf="blogForm.get('title')?.errors?.['maxlength']">Title must not exceed 200 characters</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="content">Content</label>
+      <textarea 
+        id="content" 
+        formControlName="content"
+        rows="10"
+        [class.error]="blogForm.get('content')?.invalid && blogForm.get('content')?.touched"
+      ></textarea>
+      <div *ngIf="blogForm.get('content')?.invalid && blogForm.get('content')?.touched" class="error-message">
+        <span *ngIf="blogForm.get('content')?.errors?.['required']">Content is required</span>
+        <span *ngIf="blogForm.get('content')?.errors?.['minlength']">Content must be at least 10 characters</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>
+        <input type="checkbox" formControlName="published" />
+        Publish immediately
+      </label>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="blogForm.invalid || isLoading">
+        {{ isLoading ? 'Saving...' : (isEditMode ? 'Update Blog' : 'Create Blog') }}
+      </button>
+      <a routerLink="/blogs" class="btn-cancel">Cancel</a>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,11 @@
+<div class="blog-card">
+  <h3><a [routerLink]="['/blogs', blog.id]">{{ blog.title }}</a></h3>
+  <div class="blog-meta">
+    <span class="author">By {{ blog.author.name }}</span>
+    <span class="date">{{ blog.createdAt | date:'short' }}</span>
+  </div>
+  <p class="content-preview">{{ blog.content | slice:0:200 }}...</p>
+  <div class="blog-footer">
+    <a [routerLink]="['/blogs', blog.id]" class="read-more">Read More →</a>
+  </div>
+</div>

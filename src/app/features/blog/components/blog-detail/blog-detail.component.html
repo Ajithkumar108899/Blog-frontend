@@ -1,0 +1,23 @@
+<div class="blog-detail-container">
+  <div *ngIf="isLoading" class="loading">Loading blog...</div>
+  
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <div *ngIf="blog && !isLoading" class="blog-detail">
+    <div class="blog-header">
+      <h1>{{ blog.title }}</h1>
+      <div class="blog-meta">
+        <span class="author">By {{ blog.author.name }}</span>
+        <span class="date">{{ blog.createdAt | date:'medium' }}</span>
+      </div>
+    </div>
+
+    <div class="blog-content">
+      <p>{{ blog.content }}</p>
+    </div>
+
+    <div class="blog-footer">
+      <a routerLink="/blogs" class="btn-back">← Back to Blogs</a>
+    </div>
+  </div>
+</div>
